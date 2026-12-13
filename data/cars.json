@@ -1,0 +1,134 @@
+[
+  {
+    "id": "c1a7e2b4-1f3d-4c8a-9e21-0a1b2c3d4e01",
+    "brand": "Toyota",
+    "model": "Camry 70",
+    "year": 2022,
+    "category": "Sedan",
+    "pricePerDay": 25000,
+    "available": true,
+    "features": ["Automatic", "Air conditioning", "Bluetooth"],
+    "addedAt": "2025-03-14"
+  },
+  {
+    "id": "c1a7e2b4-1f3d-4c8a-9e21-0a1b2c3d4e02",
+    "brand": "Hyundai",
+    "model": "Accent",
+    "year": 2022,
+    "category": "Economy",
+    "pricePerDay": 15000,
+    "available": true,
+    "features": ["Automatic", "Air conditioning"],
+    "addedAt": "2025-01-20"
+  },
+  {
+    "id": "c1a7e2b4-1f3d-4c8a-9e21-0a1b2c3d4e03",
+    "brand": "Kia",
+    "model": "Sportage",
+    "year": 2023,
+    "category": "SUV",
+    "pricePerDay": 32000,
+    "available": false,
+    "features": ["Automatic", "4WD", "Rear camera", "Heated seats"],
+    "addedAt": "2025-06-02"
+  },
+  {
+    "id": "c1a7e2b4-1f3d-4c8a-9e21-0a1b2c3d4e04",
+    "brand": "Chevrolet",
+    "model": "Cobalt",
+    "year": 2020,
+    "category": "Economy",
+    "pricePerDay": 12000,
+    "available": true,
+    "features": ["Manual", "Air conditioning"],
+    "addedAt": "2024-11-05"
+  },
+  {
+    "id": "c1a7e2b4-1f3d-4c8a-9e21-0a1b2c3d4e05",
+    "brand": "Toyota",
+    "model": "Land Cruiser 300",
+    "year": 2023,
+    "category": "Luxury",
+    "pricePerDay": 85000,
+    "available": true,
+    "features": ["Automatic", "4WD", "Leather seats", "Navigation"],
+    "addedAt": "2025-08-11"
+  },
+  {
+    "id": "c1a7e2b4-1f3d-4c8a-9e21-0a1b2c3d4e06",
+    "brand": "Hyundai",
+    "model": "Staria",
+    "year": 2022,
+    "category": "Minivan",
+    "pricePerDay": 40000,
+    "available": true,
+    "features": ["Automatic", "9 seats", "Air conditioning"],
+    "addedAt": "2025-04-27"
+  },
+  {
+    "id": "c1a7e2b4-1f3d-4c8a-9e21-0a1b2c3d4e07",
+    "brand": "Tesla",
+    "model": "Model 3",
+    "year": 2023,
+    "category": "Electric",
+    "pricePerDay": 45000,
+    "available": false,
+    "features": ["Autopilot", "Electric", "Navigation"],
+    "addedAt": "2025-09-30"
+  },
+  {
+    "id": "c1a7e2b4-1f3d-4c8a-9e21-0a1b2c3d4e08",
+    "brand": "Lexus",
+    "model": "RX 350",
+    "year": 2021,
+    "category": "SUV",
+    "pricePerDay": 55000,
+    "available": true,
+    "features": ["Automatic", "AWD", "Leather seats", "Sunroof"],
+    "addedAt": "2025-02-18"
+  },
+  {
+    "id": "c1a7e2b4-1f3d-4c8a-9e21-0a1b2c3d4e09",
+    "brand": "Toyota",
+    "model": "Mark 2",
+    "year": 1998,
+    "category": "Sedan",
+    "pricePerDay": 12500,
+    "available": true,
+    "features": ["Manual", "AWD", "Sunroof"],
+    "addedAt": "2025-09-30"
+  },
+  {
+    "id": "c1a7e2b4-1f3d-4c8a-9e21-0a1b2c3d4e10",
+    "brand": "Opel",
+    "model": "Vectra",
+    "year": 1991,
+    "category": "Sedan",
+    "pricePerDay": 4000,
+    "available": true,
+    "features": ["Manual", "Leather seats"],
+    "addedAt": "2025-05-20"
+  },
+  {
+    "id": "c1a7e2b4-1f3d-4c8a-9e21-0a1b2c3d4e11",
+    "brand": "BMW",
+    "model": "M5 F90 Competition",
+    "year": 2024,
+    "category": "Luxury",
+    "pricePerDay": 80000,
+    "available": false,
+    "features": ["Automatic", "RWD", "Leather seats", "Sunroof", "Air conditioning", "Navigation"],
+    "addedAt": "2025-06-15"
+  },
+  {
+    "id": "c1a7e2b4-1f3d-4c8a-9e21-0a1b2c3d4e12",
+    "brand": "Lada",
+    "model": "2114",
+    "year": 2013,
+    "category": "Economy",
+    "pricePerDay": 3000,
+    "available": true,
+    "features": ["Manual"],
+    "addedAt": "2025-07-23"
+  }
+]
