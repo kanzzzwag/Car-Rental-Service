@@ -148,6 +148,6 @@ Each request is written to the terminal and appended to `logs/requests.log`:
 | Member | Part |
 |---|---|
 | Batyrkhan Kanapiya | project setup, data, storage, server, logger, error handling |
-| Member 2 | frontend page |
-| Member 3 | routing, static files, 404 and 405 |
-| Member 4 | POST, body reading, validation, Postman tests |
+| Zhalgas Zhumak | frontend page |
+| Nurali Kalmakhanbet | routing, static files, 404 and 405 |
+| Yersultan Sansyzbay | POST, body reading, validation, Postman tests |
