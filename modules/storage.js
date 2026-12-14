@@ -20,3 +20,10 @@ export async function getById(id) {
     const cars = await getAll()
     return cars.find((car) => car.id === id)
 }
+
+export async function create(car){
+    const cars = await getAll()
+    cars.push(car)
+    await writeFile(DATA_FILE, JSON.stringify(cars, null, 2))
+    return car
+}
