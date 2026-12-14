@@ -1,0 +1,425 @@
+/* Palette: parking garage concrete, asphalt, bay-line yellow, KZ plate blue */
+:root {
+  --concrete: #d5d9db;
+  --ink: #1b2a3a;
+  --asphalt: #2f3437;
+  --asphalt-2: #3a4044;
+  --line: #f4c20d;
+  --plate: #fbfbf7;
+  --plate-blue: #0f6fb8;
+  --muted: #5d6870;
+  --error: #b3261e;
+  --ok: #1d6b3a;
+
+  --display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --body: 'Barlow', 'Segoe UI', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--concrete);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+h2 {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 28px;
+  line-height: 1.1;
+  margin: 0 0 16px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+:focus-visible {
+  outline: 3px solid var(--plate-blue);
+  outline-offset: 2px;
+}
+
+/* ---------- License plate (the one bold element) ---------- */
+.plate {
+  display: inline-flex;
+  align-items: stretch;
+  background: var(--plate);
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  overflow: hidden;
+  max-width: 100%;
+}
+
+.plate-flag {
+  display: flex;
+  align-items: flex-end;
+  padding: 4px 6px;
+  background: var(--plate-blue);
+  color: white;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.plate-text,
+.plate-region {
+  font-family: var(--display);
+  font-weight: 700;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.plate-text {
+  padding: 2px 10px;
+  font-size: 22px;
+  letter-spacing: 0.04em;
+}
+
+.plate-hero {
+  border-width: 4px;
+  border-radius: 12px;
+  box-shadow: 0 0 0 6px var(--plate), 0 0 0 8px var(--ink);
+  margin: 8px;
+}
+
+.plate-hero .plate-flag {
+  font-size: clamp(16px, 2.5vw, 24px);
+  padding: 8px 12px;
+}
+
+.plate-hero .plate-text {
+  font-size: clamp(34px, 10vw, 112px);
+  line-height: 1;
+  padding: 10px clamp(14px, 3vw, 32px);
+}
+
+.plate-hero .plate-region {
+  display: flex;
+  align-items: center;
+  padding: 0 clamp(10px, 2vw, 20px);
+  border-left: 3px solid var(--ink);
+  font-size: clamp(28px, 5vw, 56px);
+}
+
+/* ---------- Header ---------- */
+.top {
+  padding: 48px 24px 32px;
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+.intro {
+  max-width: 46ch;
+  margin: 24px 0 0;
+  font-size: 20px;
+  color: var(--muted);
+}
+
+.layout {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 24px 64px;
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+/* ---------- Form (parking ticket) ---------- */
+.ticket {
+  background: var(--plate);
+  padding: 24px;
+  border-top: 8px solid var(--line);
+  position: sticky;
+  top: 16px;
+}
+
+#car-form {
+  display: grid;
+  gap: 14px;
+}
+
+#car-form label {
+  display: grid;
+  gap: 4px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+#car-form .row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+input,
+select,
+button {
+  font: inherit;
+}
+
+#car-form input:not([type='checkbox']),
+#car-form select {
+  width: 100%;
+  padding: 9px 10px;
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+  background: white;
+  font-weight: 400;
+  font-size: 16px;
+}
+
+#car-form .check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+}
+
+#car-form .check input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--plate-blue);
+}
+
+button {
+  padding: 12px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--ink);
+  color: var(--line);
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--plate-blue);
+  color: white;
+}
+
+.msg {
+  margin: 0;
+  font-weight: 600;
+  min-height: 1.5em;
+}
+
+.msg-error {
+  color: var(--error);
+}
+
+.msg-ok {
+  color: var(--ok);
+}
+
+/* ---------- Parking lot ---------- */
+.lot {
+  background: var(--asphalt);
+  color: var(--plate);
+  padding: 24px;
+  border-radius: 4px;
+}
+
+.lot-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.lot-head h2 {
+  margin: 0;
+}
+
+.filter {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.filter input {
+  position: absolute;
+  opacity: 0;
+}
+
+.filter span {
+  display: block;
+  padding: 4px 12px;
+  border: 2px solid var(--asphalt-2);
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.filter span:hover {
+  border-color: var(--line);
+}
+
+.filter input:checked + span {
+  background: var(--line);
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+.filter input:focus-visible + span {
+  outline: 3px solid var(--plate);
+  outline-offset: 2px;
+}
+
+.count {
+  margin: 12px 0 20px;
+  color: #a9b2b8;
+  font-size: 15px;
+}
+
+/* Each car stands in a bay marked by yellow painted lines */
+.bays {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  border-top: 4px solid var(--line);
+}
+
+.bay {
+  position: relative;
+  padding: 20px 18px 18px;
+  border-right: 4px solid var(--line);
+  border-bottom: 2px dashed var(--asphalt-2);
+}
+
+.bay .plate {
+  color: var(--ink);
+}
+
+.bay-model {
+  margin: 14px 0 0;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 24px;
+  line-height: 1.15;
+}
+
+.bay-meta {
+  margin: 2px 0 0;
+  color: #a9b2b8;
+  font-size: 15px;
+}
+
+.bay-price {
+  margin: 2px 0 10px;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 30px;
+  line-height: 1.1;
+}
+
+.bay-price small {
+  font-family: var(--body);
+  font-weight: 400;
+  font-size: 14px;
+  color: #a9b2b8;
+}
+
+.bay-features {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.bay-features li {
+  font-size: 13px;
+  padding: 1px 8px;
+  border: 1px solid var(--asphalt-2);
+  border-radius: 3px;
+  color: #cfd6da;
+}
+
+.bay-status {
+  margin: 0;
+  font-weight: 600;
+  color: var(--line);
+}
+
+/* A rented bay is hatched like a no-parking zone */
+.bay.is-rented {
+  background: repeating-linear-gradient(
+    -45deg,
+    transparent 0 14px,
+    rgba(244, 194, 13, 0.08) 14px 28px
+  );
+}
+
+.bay.is-rented .plate {
+  opacity: 0.55;
+}
+
+.bay.is-rented .bay-status {
+  color: #a9b2b8;
+}
+
+/* New car: short highlight after "Park this car" */
+.bay.is-new {
+  animation: park 1.6s ease-out;
+}
+
+@keyframes park {
+  from {
+    background-color: rgba(244, 194, 13, 0.35);
+  }
+  to {
+    background-color: transparent;
+  }
+}
+
+.empty {
+  padding: 32px 0;
+  color: #cfd6da;
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 860px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .ticket {
+    position: static;
+  }
+}
+
+@media (max-width: 480px) {
+  .plate-hero .plate-text {
+    white-space: normal;
+    font-size: 40px;
+  }
+
+  .plate-hero .plate-region {
+    font-size: 26px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bay.is-new {
+    animation: none;
+  }
+}
