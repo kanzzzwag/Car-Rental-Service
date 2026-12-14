@@ -4,7 +4,6 @@ import { create } from './storage.js'
 
 const CATEGORIES = ['Economy', 'Sedan', 'SUV', 'Minivan', 'Luxury', 'Electric']
 
-// Читает тело запроса из потока (stream) по кусочкам
 async function readBody(req) {
   let body = ''
   for await (const chunk of req) {
@@ -13,7 +12,6 @@ async function readBody(req) {
   return body
 }
 
-// Проверяет данные. Возвращает текст ошибки или null, если всё ок
 function validateCar(data) {
   if (typeof data !== 'object' || data === null || Array.isArray(data)) {
     return 'Body must be a JSON object'
@@ -48,11 +46,10 @@ function validateCar(data) {
   return null
 }
 
-// Обработчик POST /api/cars
 export async function createCar(req, res) {
   const body = await readBody(req)
 
-  // 1. Это вообще JSON?
+  // checks if its even json
   let data
   try {
     data = JSON.parse(body)
@@ -60,13 +57,13 @@ export async function createCar(req, res) {
     return sendError(res, 400, 'Invalid JSON in request body')
   }
 
-  // 2. Данные правильные?
+  // checks info
   const error = validateCar(data)
   if (error) {
     return sendError(res, 400, error)
   }
 
-  // 3. id создаёт сервер, а не клиент
+  // id creates server
   const newCar = {
     id: randomUUID(),
     brand: data.brand.trim(),
@@ -79,7 +76,7 @@ export async function createCar(req, res) {
     addedAt: new Date().toISOString().slice(0, 10)
   }
 
-  // 4. Сохраняем и отвечаем 201
+  // save and mark 201
   await create(newCar)
   return sendJson(res, 201, newCar)
 }

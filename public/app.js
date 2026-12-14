@@ -5,7 +5,7 @@ const filter = document.getElementById('filter')
 const formError = document.getElementById('form-error')
 const formSuccess = document.getElementById('form-success')
 
-let newCarId = null // чтобы подсветить только что добавленную машину
+let newCarId = null // to light the added car
 
 function escapeHtml(text) {
   const div = document.createElement('div')
@@ -13,13 +13,13 @@ function escapeHtml(text) {
   return div.innerHTML
 }
 
-// Какая категория выбрана в фильтре
+// which category
 function selectedCategory() {
   const checked = filter.querySelector('input[name="category"]:checked')
   return checked ? checked.value : ''
 }
 
-// GET /api/cars или GET /api/cars?category=SUV
+// GET /api/cars or GET /api/cars?category=SUV
 async function loadCars() {
   const category = selectedCategory()
   const url = category ? `/api/cars?category=${encodeURIComponent(category)}` : '/api/cars'
