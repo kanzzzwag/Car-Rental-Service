@@ -15,3 +15,8 @@ export async function getAll(){
         throw err
     }
 }
+
+export async function getById(id) {
+    const cars = await getAll()
+    return cars.find((car) => car.id === id)
+}
