@@ -7,7 +7,6 @@ const formSuccess = document.getElementById('form-success')
 
 let newCarId = null // чтобы подсветить только что добавленную машину
 
-// Защита от HTML внутри данных (чтобы <script> из формы не выполнился)
 function escapeHtml(text) {
   const div = document.createElement('div')
   div.textContent = String(text)
