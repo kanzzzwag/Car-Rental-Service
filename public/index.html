@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Car Rental Service</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="plate plate-hero" aria-label="Car Rental Service">
+      <span class="plate-flag">KZ</span>
+      <span class="plate-text">CAR RENTAL</span>
+      <span class="plate-region">01</span>
+    </div>
+    <p class="intro">Cars in Astana, priced per day in tenge. Pick a free spot and drive.</p>
+  </header>
+
+  <main class="layout">
+    <aside class="ticket">
+      <h2>Add a car to the fleet</h2>
+      <form id="car-form" novalidate>
+        <label>Brand
+          <input name="brand" placeholder="Toyota" autocomplete="off">
+        </label>
+        <label>Model
+          <input name="model" placeholder="Camry 70" autocomplete="off">
+        </label>
+        <div class="row">
+          <label>Year
+            <input name="year" type="number" placeholder="2022">
+          </label>
+          <label>Price per day, ₸
+            <input name="pricePerDay" type="number" placeholder="25000">
+          </label>
+        </div>
+        <label>Category
+          <select name="category">
+            <option value="">Choose a category</option>
+            <option>Economy</option>
+            <option>Sedan</option>
+            <option>SUV</option>
+            <option>Minivan</option>
+            <option>Luxury</option>
+            <option>Electric</option>
+          </select>
+        </label>
+        <label>Features
+          <input name="features" placeholder="Automatic, 4WD, Heated seats">
+        </label>
+        <label class="check">
+          <input name="available" type="checkbox" checked>
+          Ready to rent now
+        </label>
+        <button type="submit">Park this car</button>
+        <p id="form-error" class="msg msg-error" role="alert"></p>
+        <p id="form-success" class="msg msg-ok" role="status"></p>
+      </form>
+    </aside>
+
+    <section class="lot" aria-labelledby="lot-title">
+      <div class="lot-head">
+        <h2 id="lot-title">Parking lot</h2>
+        <fieldset class="filter" id="filter">
+          <legend class="sr-only">Filter by category</legend>
+          <label><input type="radio" name="category" value="" checked><span>All</span></label>
+          <label><input type="radio" name="category" value="Economy"><span>Economy</span></label>
+          <label><input type="radio" name="category" value="Sedan"><span>Sedan</span></label>
+          <label><input type="radio" name="category" value="SUV"><span>SUV</span></label>
+          <label><input type="radio" name="category" value="Minivan"><span>Minivan</span></label>
+          <label><input type="radio" name="category" value="Luxury"><span>Luxury</span></label>
+          <label><input type="radio" name="category" value="Electric"><span>Electric</span></label>
+        </fieldset>
+      </div>
+      <p class="count" id="count"></p>
+      <div id="cars" class="bays"></div>
+    </section>
+  </main>
+  
+  <script src="/app.js"></script>
+</body>
+</html>
