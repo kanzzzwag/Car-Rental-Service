@@ -22,12 +22,14 @@ function selectedCategory() {
 // GET /api/cars or GET /api/cars?category=SUV
 async function loadCars() {
   const category = selectedCategory()
-  const url = category ? `/api/cars?category=${encodeURIComponent(category)}` : '/api/cars'
+  const params = new URLSearchParams({ limit: 50 })
+  if (category) params.set('category', category)
 
   try {
-    const response = await fetch(url)
-    const cars = await response.json()
-    renderCars(cars)
+    const response = await fetch(`/api/cars?${params}`)
+    if (!response.ok) throw new Error(`HTTP ${response.status}`)
+    const result = await response.json()
+    renderCars(result.data)
   } catch {
     carsBox.innerHTML = '<p class="empty">Could not load cars. Check that the server is running.</p>'
   }
@@ -91,7 +93,9 @@ form.addEventListener('submit', async (event) => {
     const data = await response.json()
 
     if (!response.ok) {
-      formError.textContent = data.error // ошибка от сервера (400)
+      formError.textContent = data.details // ошибка от сервера (400)
+        ? data.details.map((d) => d.message).join('. ')
+        : data.message || data.error
       return
     }
 
