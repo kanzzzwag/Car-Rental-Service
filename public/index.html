@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Car Rental Service</title>
+  <link rel="icon" href="data:,">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
@@ -17,11 +18,18 @@
       <span class="plate-region">01</span>
     </div>
     <p class="intro">Cars in Astana, priced per day in tenge. Pick a free spot and drive.</p>
+
+    <dl class="stats" id="stats" aria-label="Fleet statistics">
+      <div class="stat"><dt>Cars in fleet</dt><dd id="stat-total">–</dd></div>
+      <div class="stat"><dt>Free now</dt><dd id="stat-available">–</dd></div>
+      <div class="stat"><dt>Rented</dt><dd id="stat-rented">–</dd></div>
+      <div class="stat"><dt>Average per day</dt><dd id="stat-price">–</dd></div>
+    </dl>
   </header>
 
   <main class="layout">
-    <aside class="ticket">
-      <h2>Add a car to the fleet</h2>
+    <aside class="ticket" id="ticket">
+      <h2 id="form-title">Add a car to the fleet</h2>
       <form id="car-form" novalidate>
         <label>Brand
           <input name="brand" placeholder="Toyota" autocomplete="off">
@@ -55,8 +63,9 @@
           <input name="available" type="checkbox" checked>
           Ready to rent now
         </label>
-        <button type="submit">Park this car</button>
-        <p id="form-error" class="msg msg-error" role="alert"></p>
+        <button type="submit" id="submit-btn">Park this car</button>
+        <button type="button" id="cancel-edit" class="btn-ghost" hidden>Cancel editing</button>
+        <div id="form-error" class="msg msg-error" role="alert"></div>
         <p id="form-success" class="msg msg-ok" role="status"></p>
       </form>
     </aside>
@@ -75,11 +84,70 @@
           <label><input type="radio" name="category" value="Electric"><span>Electric</span></label>
         </fieldset>
       </div>
-      <p class="count" id="count"></p>
-      <div id="cars" class="bays"></div>
+
+      <div class="toolbar">
+        <label class="toolbar-search">
+          <span class="sr-only">Search by brand or model</span>
+          <input type="search" id="search" placeholder="Search brand or model…" autocomplete="off">
+        </label>
+        <label>Sort by
+          <select id="sort">
+            <option value="">Default</option>
+            <option value="year">Year</option>
+            <option value="pricePerDay">Price per day</option>
+            <option value="brand">Brand</option>
+          </select>
+        </label>
+        <label>Order
+          <select id="order" disabled>
+            <option value="asc">Ascending</option>
+            <option value="desc">Descending</option>
+          </select>
+        </label>
+        <label>Per page
+          <select id="limit">
+            <option>6</option>
+            <option selected>9</option>
+            <option>12</option>
+            <option>24</option>
+          </select>
+        </label>
+        <button type="button" id="reset" class="btn-ghost btn-small">Reset</button>
+      </div>
+
+      <p class="count" id="count" aria-live="polite"></p>
+      <div id="cars" class="bays" aria-busy="true"></div>
+
+      <nav class="pager" id="pager" aria-label="Pages" hidden>
+        <button type="button" id="prev" class="btn-small">← Previous</button>
+        <span id="page-info"></span>
+        <button type="button" id="next" class="btn-small">Next →</button>
+      </nav>
     </section>
   </main>
-  
+
+  <dialog id="details-dialog" class="dialog" aria-labelledby="details-title">
+    <h2 id="details-title"></h2>
+    <dl class="details" id="details-list"></dl>
+    <div class="dialog-actions">
+      <button type="button" id="details-edit" class="btn-small">Edit</button>
+      <button type="button" id="details-close" class="btn-ghost btn-small">Close</button>
+    </div>
+  </dialog>
+
+  <dialog id="confirm-dialog" class="dialog" aria-labelledby="confirm-title">
+    <form method="dialog">
+      <h2 id="confirm-title">Delete this car?</h2>
+      <p id="confirm-text"></p>
+      <div class="dialog-actions">
+        <button value="confirm" class="btn-danger btn-small">Delete</button>
+        <button value="cancel" class="btn-ghost btn-small" autofocus>Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
   <script src="/app.js"></script>
 </body>
 </html>

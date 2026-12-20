@@ -35,6 +35,10 @@ h2 {
   margin: 0 0 16px;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 .sr-only {
   position: absolute;
   width: 1px;
@@ -395,6 +399,217 @@ button:hover {
   color: #cfd6da;
 }
 
+/* ---------- Dashboard: stats ---------- */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 28px 0 0;
+}
+
+.stat {
+  background: var(--plate);
+  border-left: 6px solid var(--line);
+  padding: 10px 14px;
+}
+
+.stat dt {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.stat dd {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 32px;
+  line-height: 1.1;
+}
+
+/* ---------- Dashboard: buttons ---------- */
+.btn-small {
+  padding: 6px 14px;
+  font-size: 16px;
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--ink);
+  border: 2px solid var(--ink);
+}
+
+.lot .btn-ghost {
+  color: var(--plate);
+  border-color: var(--asphalt-2);
+}
+
+.btn-danger {
+  background: var(--error);
+  color: white;
+}
+
+.btn-danger:hover {
+  background: #8c1d17;
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* ---------- Dashboard: toolbar ---------- */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.toolbar label {
+  display: grid;
+  gap: 2px;
+  font-size: 13px;
+  color: #a9b2b8;
+}
+
+.toolbar-search {
+  flex: 1 1 220px;
+}
+
+.toolbar input,
+.toolbar select {
+  padding: 7px 10px;
+  border: 2px solid var(--asphalt-2);
+  border-radius: 4px;
+  background: var(--asphalt-2);
+  color: var(--plate);
+  font-size: 15px;
+}
+
+.toolbar input:focus,
+.toolbar select:focus {
+  border-color: var(--line);
+}
+
+/* ---------- Dashboard: cards ---------- */
+.bays.is-loading {
+  opacity: 0.5;
+  transition: opacity 0.2s;
+}
+
+.bay-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.btn-action {
+  padding: 3px 10px;
+  font-family: var(--body);
+  font-size: 13px;
+  font-weight: 600;
+  background: var(--asphalt-2);
+  color: var(--plate);
+}
+
+.btn-action.btn-danger {
+  background: transparent;
+  color: #ff8a80;
+  border: 1px solid #ff8a80;
+}
+
+.btn-action.btn-danger:hover {
+  background: var(--error);
+  color: white;
+}
+
+.empty button {
+  margin-top: 8px;
+}
+
+.empty-error p {
+  color: #ff8a80;
+}
+
+/* ---------- Dashboard: pagination ---------- */
+.pager {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  margin-top: 20px;
+  color: #cfd6da;
+}
+
+/* ---------- Dashboard: form states ---------- */
+#car-form [aria-invalid='true'] {
+  border-color: var(--error) !important;
+  background: #fdf0ef !important;
+}
+
+.msg-error ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+/* ---------- Dashboard: dialogs ---------- */
+.dialog {
+  width: min(480px, calc(100% - 32px));
+  border: 0;
+  border-top: 8px solid var(--line);
+  padding: 24px;
+  background: var(--plate);
+  color: var(--ink);
+}
+
+.dialog::backdrop {
+  background: rgba(27, 42, 58, 0.6);
+}
+
+.details {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 6px 16px;
+  margin: 0 0 20px;
+}
+
+.details dt {
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.details dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.dialog-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+/* ---------- Dashboard: toast ---------- */
+.toast {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  max-width: 360px;
+  padding: 12px 18px;
+  border-left: 6px solid var(--ok);
+  background: var(--ink);
+  color: white;
+  font-weight: 500;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+  z-index: 10;
+}
+
+.toast-error {
+  border-left-color: #ff8a80;
+}
+
 /* ---------- Mobile ---------- */
 @media (max-width: 860px) {
   .layout {
@@ -403,6 +618,10 @@ button:hover {
 
   .ticket {
     position: static;
+  }
+
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
