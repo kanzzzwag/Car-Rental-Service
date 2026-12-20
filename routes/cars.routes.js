@@ -12,6 +12,11 @@ router
   .all(methodNotAllowed(["GET", "POST"]));
 
 router
+  .route("/stats")
+  .get(controller.getStats)
+  .all(methodNotAllowed(["GET"]));
+
+router
   .route("/:id")
   .get(controller.getCarById)
   .put(validateCar("full"), controller.replaceCar)

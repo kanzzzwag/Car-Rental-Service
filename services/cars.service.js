@@ -5,6 +5,16 @@ import { notFound, badRequest, conflict } from '../errors/HttpError.js'
 const SORT_FIELDS = ['year', 'pricePerDay', 'brand']
 const DEFAULT_LIMIT = 10
 const MAX_LIMIT = 50
+const QUERY_PARAMS = ['category', 'brand', 'search', 'sort', 'order', 'page', 'limit']
+
+function checkQueryIsText(query) {
+  for (const name of QUERY_PARAMS) {
+    const value = query[name]
+    if (value !== undefined && (typeof value !== 'string' || value.trim() === '')) {
+      throw badRequest(`Query parameter "${name}" must be a single non-empty value`)
+    }
+  }
+}
 
 function parsePositiveInt(value, name, defaultValue) {
   if (value === undefined) return defaultValue
@@ -28,6 +38,7 @@ function pickCarFields(data) {
 }
 
 export async function getCars(query) {
+  checkQueryIsText(query)
   const { category, brand, search, sort, order = 'asc' } = query
   const page = parsePositiveInt(query.page, 'page', 1)
   const limit = parsePositiveInt(query.limit, 'limit', DEFAULT_LIMIT)
@@ -116,4 +127,24 @@ export async function deleteCar(id) {
     throw conflict(`Car with ID ${id} is currently rented and cannot be deleted`)
   }
   await repo.remove(id)
+}
+
+export async function getStats() {
+  const cars = await repo.findAll()
+  const total = cars.length
+  const available = cars.filter((car) => car.available).length
+  const totalPrice = cars.reduce((sum, car) => sum + car.pricePerDay, 0)
+
+  const byCategory = {}
+  for (const car of cars) {
+    byCategory[car.category] = (byCategory[car.category] ?? 0) + 1
+  }
+
+  return {
+    total,
+    available,
+    rented: total - available,
+    averagePricePerDay: total === 0 ? 0 : Math.round(totalPrice / total),
+    byCategory
+  }
 }

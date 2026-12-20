@@ -29,3 +29,8 @@ export async function deleteCar(req, res) {
   await carService.deleteCar(req.params.id);
   res.status(204).end();
 }
+
+export async function getStats(req, res) {
+  const stats = await carService.getStats();
+  res.status(200).json(stats);
+}

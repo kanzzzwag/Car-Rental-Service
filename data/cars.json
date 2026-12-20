@@ -207,5 +207,153 @@
       "Comfort"
     ],
     "addedAt": "2026-12-14"
+  },
+  {
+    "id": "d9883ed4-ff73-41be-b71a-b8e35f40fcb3",
+    "brand": "Kia",
+    "model": "Rio X",
+    "year": 2021,
+    "category": "Economy",
+    "pricePerDay": 14000,
+    "available": true,
+    "features": [
+      "Automatic",
+      "Air conditioning"
+    ],
+    "addedAt": "2026-12-15"
+  },
+  {
+    "id": "2810a9db-cf46-4d45-bed3-d67720b933c2",
+    "brand": "Volkswagen",
+    "model": "Polo",
+    "year": 2020,
+    "category": "Economy",
+    "pricePerDay": 13500,
+    "available": true,
+    "features": [
+      "Manual",
+      "Air conditioning"
+    ],
+    "addedAt": "2026-12-15"
+  },
+  {
+    "id": "52fcbb7f-e812-43e5-8858-28cde6603b1f",
+    "brand": "Hyundai",
+    "model": "Elantra",
+    "year": 2023,
+    "category": "Sedan",
+    "pricePerDay": 22000,
+    "available": true,
+    "features": [
+      "Automatic",
+      "Rear camera",
+      "Apple CarPlay"
+    ],
+    "addedAt": "2026-12-15"
+  },
+  {
+    "id": "5e005942-0b65-4273-8738-73939a3c3610",
+    "brand": "Kia",
+    "model": "K5",
+    "year": 2022,
+    "category": "Sedan",
+    "pricePerDay": 27000,
+    "available": false,
+    "features": [
+      "Automatic",
+      "Heated seats",
+      "Bluetooth"
+    ],
+    "addedAt": "2026-12-16"
+  },
+  {
+    "id": "539e00f7-2ca6-4c73-9340-12ae2cc0c3d9",
+    "brand": "Toyota",
+    "model": "RAV4",
+    "year": 2023,
+    "category": "SUV",
+    "pricePerDay": 38000,
+    "available": true,
+    "features": [
+      "AWD",
+      "Automatic",
+      "Adaptive cruise control"
+    ],
+    "addedAt": "2026-12-16"
+  },
+  {
+    "id": "3baceae1-a42c-415a-b09e-839f16ec5f8d",
+    "brand": "Mercedes-Benz",
+    "model": "S-Class W223",
+    "year": 2023,
+    "category": "Luxury",
+    "pricePerDay": 120000,
+    "available": true,
+    "features": [
+      "Automatic",
+      "Massage seats",
+      "Chauffeur option"
+    ],
+    "addedAt": "2026-12-16"
+  },
+  {
+    "id": "a592129c-a6e8-4db7-aac3-16d600e9a179",
+    "brand": "Kia",
+    "model": "Carnival",
+    "year": 2022,
+    "category": "Minivan",
+    "pricePerDay": 45000,
+    "available": true,
+    "features": [
+      "Automatic",
+      "8 seats",
+      "Sliding doors"
+    ],
+    "addedAt": "2026-12-17"
+  },
+  {
+    "id": "d6fcf216-b574-44cb-9c74-01189c03ddff",
+    "brand": "Toyota",
+    "model": "Alphard",
+    "year": 2021,
+    "category": "Minivan",
+    "pricePerDay": 65000,
+    "available": false,
+    "features": [
+      "Automatic",
+      "7 seats",
+      "Captain chairs"
+    ],
+    "addedAt": "2026-12-17"
+  },
+  {
+    "id": "f06af335-1b13-4057-b918-a64e54bc87bc",
+    "brand": "BYD",
+    "model": "Han",
+    "year": 2024,
+    "category": "Electric",
+    "pricePerDay": 42000,
+    "available": true,
+    "features": [
+      "Fast charging",
+      "Panoramic roof",
+      "Autopilot"
+    ],
+    "addedAt": "2026-12-18"
+  },
+  {
+    "id": "e43690b2-4a51-4c35-bbb9-9dc4255f9c9c",
+    "brand": "Zeekr",
+    "model": "001",
+    "year": 2024,
+    "category": "Electric",
+    "pricePerDay": 50000,
+    "available": true,
+    "features": [
+      "Fast charging",
+      "AWD",
+      "Heated seats"
+    ],
+    "addedAt": "2026-12-18"
   }
 ]
