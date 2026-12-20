@@ -7,7 +7,11 @@
     "category": "Sedan",
     "pricePerDay": 25000,
     "available": true,
-    "features": ["Automatic", "Air conditioning", "Bluetooth"],
+    "features": [
+      "Automatic",
+      "Air conditioning",
+      "Bluetooth"
+    ],
     "addedAt": "2025-03-14"
   },
   {
@@ -18,7 +22,10 @@
     "category": "Economy",
     "pricePerDay": 15000,
     "available": true,
-    "features": ["Automatic", "Air conditioning"],
+    "features": [
+      "Automatic",
+      "Air conditioning"
+    ],
     "addedAt": "2025-01-20"
   },
   {
@@ -29,7 +36,12 @@
     "category": "SUV",
     "pricePerDay": 32000,
     "available": false,
-    "features": ["Automatic", "4WD", "Rear camera", "Heated seats"],
+    "features": [
+      "Automatic",
+      "4WD",
+      "Rear camera",
+      "Heated seats"
+    ],
     "addedAt": "2025-06-02"
   },
   {
@@ -40,7 +52,10 @@
     "category": "Economy",
     "pricePerDay": 12000,
     "available": true,
-    "features": ["Manual", "Air conditioning"],
+    "features": [
+      "Manual",
+      "Air conditioning"
+    ],
     "addedAt": "2024-11-05"
   },
   {
@@ -51,7 +66,12 @@
     "category": "Luxury",
     "pricePerDay": 85000,
     "available": true,
-    "features": ["Automatic", "4WD", "Leather seats", "Navigation"],
+    "features": [
+      "Automatic",
+      "4WD",
+      "Leather seats",
+      "Navigation"
+    ],
     "addedAt": "2025-08-11"
   },
   {
@@ -62,7 +82,11 @@
     "category": "Minivan",
     "pricePerDay": 40000,
     "available": true,
-    "features": ["Automatic", "9 seats", "Air conditioning"],
+    "features": [
+      "Automatic",
+      "9 seats",
+      "Air conditioning"
+    ],
     "addedAt": "2025-04-27"
   },
   {
@@ -73,7 +97,11 @@
     "category": "Electric",
     "pricePerDay": 45000,
     "available": false,
-    "features": ["Autopilot", "Electric", "Navigation"],
+    "features": [
+      "Autopilot",
+      "Electric",
+      "Navigation"
+    ],
     "addedAt": "2025-09-30"
   },
   {
@@ -84,7 +112,12 @@
     "category": "SUV",
     "pricePerDay": 55000,
     "available": true,
-    "features": ["Automatic", "AWD", "Leather seats", "Sunroof"],
+    "features": [
+      "Automatic",
+      "AWD",
+      "Leather seats",
+      "Sunroof"
+    ],
     "addedAt": "2025-02-18"
   },
   {
@@ -95,7 +128,11 @@
     "category": "Sedan",
     "pricePerDay": 12500,
     "available": true,
-    "features": ["Manual", "AWD", "Sunroof"],
+    "features": [
+      "Manual",
+      "AWD",
+      "Sunroof"
+    ],
     "addedAt": "2025-09-30"
   },
   {
@@ -106,7 +143,10 @@
     "category": "Sedan",
     "pricePerDay": 4000,
     "available": true,
-    "features": ["Manual", "Leather seats"],
+    "features": [
+      "Manual",
+      "Leather seats"
+    ],
     "addedAt": "2025-05-20"
   },
   {
@@ -117,7 +157,14 @@
     "category": "Luxury",
     "pricePerDay": 80000,
     "available": false,
-    "features": ["Automatic", "RWD", "Leather seats", "Sunroof", "Air conditioning", "Navigation"],
+    "features": [
+      "Automatic",
+      "RWD",
+      "Leather seats",
+      "Sunroof",
+      "Air conditioning",
+      "Navigation"
+    ],
     "addedAt": "2025-06-15"
   },
   {
@@ -128,7 +175,37 @@
     "category": "Economy",
     "pricePerDay": 3000,
     "available": true,
-    "features": ["Manual"],
+    "features": [
+      "Manual"
+    ],
     "addedAt": "2025-07-23"
+  },
+  {
+    "id": "176199ad-450d-4dd7-9ea4-6a2a03354da9",
+    "brand": "BMW",
+    "model": "X5",
+    "year": 2022,
+    "category": "SUV",
+    "pricePerDay": 60000,
+    "available": true,
+    "features": [
+      "AWD",
+      "Leather seats"
+    ],
+    "addedAt": "2026-12-14"
+  },
+  {
+    "id": "d762b671-5a76-42fa-81eb-ec87ab2108cd",
+    "brand": "Mercedes-Benz",
+    "model": "211",
+    "year": 2006,
+    "category": "Sedan",
+    "pricePerDay": 30000,
+    "available": true,
+    "features": [
+      "Manual",
+      "Comfort"
+    ],
+    "addedAt": "2026-12-14"
   }
 ]

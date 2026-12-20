@@ -16,6 +16,7 @@ const STATIC_FILES = {
 export async function handleRequest(req, res) {
   const url = new URL(req.url, 'http://localhost')
   const pathname = url.pathname
+  const brand = url.searchParams.get('brand')
 
   if (pathname === '/api/cars') {
     if (req.method === 'GET') {
@@ -26,6 +27,9 @@ export async function handleRequest(req, res) {
         cars = cars.filter(
           (car) => car.category.toLowerCase() === category.toLowerCase()
         )
+      }
+      if (brand) {
+        cars = cars.filter((car) => car.brand.toLowerCase() == brand.toLowerCase())
       }
       return sendJson(res, 200, cars)
     }
