@@ -155,9 +155,9 @@ Each request is written to the terminal and appended to `logs/requests.log`:
 
 ## Team
 
-| Member | Part |
+| Member | Part (Assignment 2) |
 |---|---|
-| Batyrkhan Kanapiya | project setup, data, storage, server, logger, error handling |
-| Zhalgas Zhumak | frontend page |
-| Nurali Kalmakhanbet | routing, static files, 404 and 405 |
-| Yersultan Sansyzbay | POST, body reading, validation, Postman tests |
+| Batyrkhan Kanapiya (team lead) | middleware (requestId, logger, validateCar, methodNotAllowed, notFound), routes |
+| Nurali Kalmakhanbet | controller, service |
+| Zhalgas Zhumak | frontend dashboard, HttpError and errorHandler |
+| Yersultan Sansyzbay | repository |
